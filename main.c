@@ -441,7 +441,7 @@ static void bar_put(win_bar_t *bar, const char *fmt, ...)
 	va_end(ap);
 }
 
-static void update_info(void)
+static void update_info(bool force)
 {
 	unsigned int i, fn, fw;
 	const char *mark;
@@ -459,7 +459,9 @@ static void update_info(void)
 	filepath = file_realpath(&files[fileidx], 0);
 	cmp_path = filepath != NULL ? filepath : files[fileidx].name;
 
-	if (prev.fileidx != fileidx || prev.mode != mode ||
+	// XXX `force` - always update info after keyhandler,
+	// useful for xattr changes / external custom tags
+	if (force || prev.fileidx != fileidx || prev.mode != mode ||
 	    (prev.filepath == NULL || !STREQ(prev.filepath, cmp_path)) ||
 	    (mode == MODE_IMAGE && prev.load_gen != img.load_gen))
 	{
@@ -553,7 +555,7 @@ void redraw(void)
 	} else {
 		tns_render(&tns);
 	}
-	update_info();
+	update_info(false);
 	win_draw(&win);
 	reset_timeout(redraw);
 	reset_cursor();
@@ -620,7 +622,7 @@ void handle_key_handler(bool init)
 		         "Getting key handler input (%s to abort)...",
 		         XKeysymToString(KEYHANDLER_ABORT));
 	} else { /* abort */
-		update_info();
+		update_info(false);
 	}
 	win_draw(&win);
 }
@@ -708,7 +710,7 @@ static bool run_key_handler(const char *key, unsigned int mask)
 		img_close(&img, true);
 		load_image(fileidx);
 	} else {
-		update_info();
+		update_info(true);
 	}
 	free(oldst);
 	reset_cursor();
