@@ -83,7 +83,7 @@ static const bool TNS_FILTERS_IS_BLACKLIST = false;
 #ifdef INCLUDE_THUMBS_CONFIG
 
 /* thumbnail sizes in pixels (width == height), in ascending order: */
-static const int thumb_sizes[] = { 32, 64, 96, 128, 160, 192, 256, 320 };
+static const int thumb_sizes[] = { 96, 192, 288, 384, 480, 576, 768, 960 };
 
 /* thumbnail size at startup, index into thumb_sizes[]: */
 static const int THUMB_SIZE = 3;
@@ -92,7 +92,7 @@ static const int THUMB_SIZE = 3;
  * filesize and quality of the cached thumbnail while decreasing the loading and
  * saving speed. keeping the value below 256 is recommended.
  */
-static const int THUMB_MAX_CACHE_RESOLUTION = 192;
+static const int THUMB_MAX_CACHE_RESOLUTION = 576;
 
 #endif
 #ifdef INCLUDE_MAPPINGS_CONFIG
